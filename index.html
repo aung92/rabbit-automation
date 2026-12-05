@@ -242,6 +242,7 @@
 
     .sidebar-nav {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
       overflow-x: hidden;
       padding: 0.85rem 0.65rem;
@@ -251,6 +252,7 @@
     }
 
     .nav-group-title {
+      flex: 0 0 auto;
       font-size: 0.66rem;
       font-weight: 600;
       color: var(--text-muted);
@@ -273,9 +275,11 @@
     .nav-btn {
       position: relative;
       display: flex;
+      flex-shrink: 0;
       align-items: center;
       gap: 0.7rem;
       width: 100%;
+      min-height: 40px;
       padding: 0.56rem 0.72rem;
       background: transparent;
       border: 1px solid transparent;
@@ -351,6 +355,7 @@
 
     /* Sidebar Footer */
     .sidebar-footer {
+      flex-shrink: 0;
       padding: 0.75rem;
       border-top: 1px solid var(--border-subtle);
       display: flex;
@@ -473,6 +478,11 @@
       transition: background var(--t-fast);
     }
     .mobile-menu-btn:hover { background: var(--bg-surface-elevated); }
+    .mobile-menu-btn[aria-expanded="true"] {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--accent);
+    }
 
     .page-title {
       min-width: 0;
@@ -956,7 +966,6 @@
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 1.25rem;
     }
-
     /* ==========================================================================
        5. FORMS, BUTTONS, BADGES & INPUTS
        ========================================================================== */
@@ -1662,8 +1671,6 @@
       <div id="admin-login-feedback" role="status" style="display:none; margin-top:0.75rem; font-size:0.82rem;"></div>
     </section>
   </main>
-  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
-
   <div class="app-shell" id="admin-dashboard-app" style="display:none;">
     <!-- ==================== SIDEBAR ==================== -->
     <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
@@ -1683,12 +1690,17 @@
       </div>
 
       <nav class="sidebar-nav">
-        <div class="nav-group-title">Workspace</div>
-        <button type="button" class="nav-btn active" data-tab="overview" title="Overview &amp; KPIs">
+        <div class="nav-group-title">Home</div>
+        <button type="button" class="nav-btn active" data-tab="overview" title="Overview">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-          <span class="nav-label">Overview &amp; KPIs</span>
+          <span class="nav-label">Overview</span>
         </button>
-        <div class="nav-group-title">Applicant Operations</div>
+        <div class="nav-group-title">Operations</div>
+        <button type="button" class="nav-btn" data-tab="live-otp" title="Live OTP Stream">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span class="nav-label">Live OTP Stream</span>
+          <span id="badge-otp-count" class="nav-badge">Live</span>
+        </button>
         <button type="button" class="nav-btn" data-tab="portal-gen" title="Client Portal &amp; QR">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
           <span class="nav-label">Client Portal &amp; QR</span>
@@ -1697,16 +1709,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <span class="nav-label">Applicant Vault &amp; CRM</span>
         </button>
-        <button type="button" class="nav-btn" data-tab="live-otp" title="Live OTP Stream">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-          <span class="nav-label">Live OTP Stream</span>
-          <span id="badge-otp-count" class="nav-badge">Live</span>
-        </button>
         <button type="button" class="nav-btn" data-tab="slot-radar" title="IVAC Slot &amp; Speed Radar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           <span class="nav-label">IVAC Slot Radar</span>
         </button>
-        <div class="nav-group-title">Devices &amp; Administration</div>
+        <div class="nav-group-title">Administration</div>
         <button type="button" class="nav-btn" data-tab="licenses" title="Generate license keys and manage subscriptions">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-6 6 7 7-2 2-7-7m-3-1a5 5 0 1 1 7-7 5 5 0 0 1-7 7Z"/></svg>
           <span class="nav-label">Licenses &amp; Devices</span>
@@ -1720,7 +1727,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span class="nav-label">Anti-Bank Shield</span>
         </button>
-        <div class="nav-group-title">Plans &amp; Resources</div>
+        <div class="nav-group-title">Workspaces</div>
         <button type="button" class="nav-btn" data-tab="b2c-hub" title="B2C Solo Control Hub">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span class="nav-label">B2C Solo Workspace</span>
@@ -1731,6 +1738,7 @@
           <span class="nav-label">B2B Agency Workspace</span>
           <span class="nav-badge">Team</span>
         </button>
+        <div class="nav-group-title">Plans &amp; Resources</div>
         <button type="button" class="nav-btn" data-tab="pricing" title="Plans &amp; Upgrade">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
           <span class="nav-label">Plans &amp; Comparison</span>
@@ -1759,24 +1767,26 @@
       </div>
     </aside>
 
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
     <!-- ==================== MAIN CONTAINER ==================== -->
     <div class="main-wrap">
       <!-- Top Bar -->
       <header class="top-header">
         <div class="header-left">
-          <button type="button" id="mobile-toggle" class="mobile-menu-btn" aria-label="Toggle Navigation">
+          <button type="button" id="mobile-toggle" class="mobile-menu-btn" aria-label="Toggle Navigation" aria-controls="sidebar" aria-expanded="false">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
           <div class="page-title">
             <div class="breadcrumb-row">
               <span>Rabbit Admin</span>
               <span class="sep">/</span>
-              <span id="breadcrumb-group">Admin Console</span>
+              <span id="breadcrumb-group">Home</span>
               <span class="sep">/</span>
               <span id="breadcrumb-leaf" style="color:var(--text-secondary);">Overview</span>
             </div>
-            <h2 id="current-view-title">Admin Dashboard Overview</h2>
-            <p id="current-view-sub">IVAC operations, client portal and subscription administration</p>
+            <h2 id="current-view-title">Overview</h2>
+            <p id="current-view-sub">Live operations, client activity and system status</p>
           </div>
         </div>
 
@@ -1972,7 +1982,7 @@
           <div class="section-banner">
             <div>
               <h3>Admin Operations Overview</h3>
-              <p>Monitor IVAC operations, client portals, OTP activity, and subscription seats.</p>
+              <p>Track applicant work, OTP activity, portal dispatch and connected services.</p>
             </div>
             <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
               <button type="button" class="btn btn-outline btn-sm" onclick="navigateToTab('live-otp')">
@@ -1996,53 +2006,53 @@
                 <span>Total Applicants</span>
                 <span class="kpi-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
               </div>
-              <div class="kpi-value" id="kpi-total-applicants">4</div>
-              <div class="kpi-trend info"><span>Saved in CRM Vault</span></div>
+              <div class="kpi-value" id="kpi-total-applicants">—</div>
+              <div class="kpi-trend info"><span>Profiles saved in CRM</span></div>
             </div>
 
             <div class="kpi-card">
               <div class="kpi-header">
-                <span>Active Portal Clients</span>
+                <span>Portal Links</span>
                 <span class="kpi-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span>
               </div>
-              <div class="kpi-value" id="kpi-active-clients">1</div>
-              <div class="kpi-trend good"><span>Mobile-locked isolation</span></div>
+              <div class="kpi-value" id="kpi-active-clients">—</div>
+              <div class="kpi-trend good"><span>Queued or sent to applicants</span></div>
             </div>
 
             <div class="kpi-card">
               <div class="kpi-header">
-                <span>OTP Activity Queue</span>
+                <span>Recent OTP Events</span>
                 <span class="kpi-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
               </div>
-              <div class="kpi-value" id="kpi-today-otps">0</div>
-              <div class="kpi-trend good"><span>Synced via portal_otps</span></div>
+              <div class="kpi-value" id="kpi-today-otps">—</div>
+              <div class="kpi-trend good"><span>Latest records from the queue</span></div>
             </div>
 
             <div class="kpi-card">
               <div class="kpi-header">
-                <span>Successful Auto-Fills</span>
+                <span>Consumed OTPs</span>
                 <span class="kpi-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></span>
               </div>
-              <div class="kpi-value" id="kpi-consumed-otps">0</div>
-              <div class="kpi-trend good"><span>Zero bank OTP leaks</span></div>
+              <div class="kpi-value" id="kpi-consumed-otps">—</div>
+              <div class="kpi-trend good"><span>Among recent records loaded</span></div>
             </div>
 
             <div class="kpi-card">
               <div class="kpi-header">
-                <span>Pending Applications</span>
+                <span>Not Portal-Linked</span>
                 <span class="kpi-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
               </div>
-              <div class="kpi-value" id="kpi-pending-apps">3</div>
-              <div class="kpi-trend warn"><span>Ready for booking run</span></div>
+              <div class="kpi-value" id="kpi-pending-apps">—</div>
+              <div class="kpi-trend warn"><span>Applicants without a queued or sent link</span></div>
             </div>
 
             <div class="kpi-card">
               <div class="kpi-header">
-                <span>Bound Device Seats</span>
+                <span>Device Seats</span>
                 <span class="kpi-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="12" x="3" y="4" rx="2"/><line x1="2" x2="22" y1="20" y2="20"/></svg></span>
               </div>
-              <div class="kpi-value" id="kpi-device-slots">0 / 0</div>
-              <div class="kpi-trend info"><span>Hardware-bound seats</span></div>
+              <div class="kpi-value" id="kpi-device-slots">—</div>
+              <div class="kpi-trend info"><span>Active seats against plan limit</span></div>
             </div>
           </div>
 
@@ -2053,44 +2063,44 @@
                 <div>
                   <div class="card-title">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-                    Active Subsystem Telemetry
+                    Service Status
                   </div>
-                  <div class="card-subtitle">Live health of connected production endpoints</div>
+                  <div class="card-subtitle">Live checks are distinguished from configured integrations</div>
                 </div>
-                <span class="badge-status success">All Systems Nominal</span>
+                <span class="badge-status waiting">Monitoring</span>
               </div>
 
               <div class="telemetry-list">
                 <div class="telemetry-row">
                   <div style="min-width:0;">
-                    <strong style="font-size:0.84rem; display:block;">Cloudflare Client Portal</strong>
+                    <strong style="font-size:0.84rem; display:block;">Client OTP Portal</strong>
                     <span class="font-mono" style="font-size:0.72rem; color:var(--text-secondary); word-break:break-all;">rabbit-otp.aungching-jack420.workers.dev</span>
                   </div>
-                  <span class="badge-status success" id="ov-portal-badge">Online (Edge)</span>
+                  <span class="badge-status waiting">Configured</span>
                 </div>
 
                 <div class="telemetry-row">
                   <div>
-                    <strong style="font-size:0.84rem; display:block;">Supabase Postgres Queue</strong>
-                    <span class="font-mono" style="font-size:0.72rem; color:var(--text-secondary);">table: portal_otps · pgcrypto RPC</span>
+                    <strong style="font-size:0.84rem; display:block;">Supabase OTP Queue</strong>
+                    <span class="font-mono" style="font-size:0.72rem; color:var(--text-secondary);">Latest portal OTP records</span>
                   </div>
-                  <span class="badge-status success" id="ov-supabase-badge">Connected</span>
+                  <span class="badge-status waiting" id="ov-supabase-badge">Checking…</span>
                 </div>
 
                 <div class="telemetry-row">
                   <div>
-                    <strong style="font-size:0.84rem; display:block;">WhatsApp Dispatch Bridge</strong>
-                    <span style="font-size:0.74rem; color:var(--text-secondary);">Shared queue · dedicated extension sender</span>
+                    <strong style="font-size:0.84rem; display:block;">New Link Dispatch</strong>
+                    <span style="font-size:0.74rem; color:var(--text-secondary);">Allow or pause new client-link dispatch</span>
                   </div>
-                  <span class="badge-status success">Shared</span>
+                  <span class="badge-status success" id="ov-dispatch-badge">Enabled</span>
                 </div>
 
                 <div class="telemetry-row">
-                  <div>
-                    <strong style="font-size:0.84rem; display:block;">Anti-Bank &amp; MFS Shield</strong>
-                    <span style="font-size:0.74rem; color:var(--text-secondary);">bKash / Nagad / Rocket / 3DS blocked</span>
+                  <div style="min-width:0;">
+                    <strong style="font-size:0.84rem; display:block;">OTP Safety Audit</strong>
+                    <span style="font-size:0.74rem; color:var(--text-secondary);">Review blocked financial-message activity</span>
                   </div>
-                  <span class="badge-status success">Enforced</span>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="navigateToTab('security-audit')">View audit</button>
                 </div>
               </div>
             </div>
@@ -2122,7 +2132,7 @@
                   </button>
                 </div>
                 <div style="margin-top:0.85rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between; font-size:0.76rem; color:var(--text-secondary);">
-                  <span>Latest OTP Event:</span>
+                  <span>Latest OTP event:</span>
                   <span id="ov-latest-otp-summary" class="font-mono" style="color:var(--accent);">Checking queue...</span>
                 </div>
               </div>
@@ -2969,7 +2979,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
                 Rabbit IVAC Automation Browser Extension
               </div>
-              <div class="card-subtitle">Version 16.30.11 · Chrome, Edge, Brave &amp; Firefox Edition</div>
+              <div class="card-subtitle">Version 16.30.22 · Chrome, Edge, Brave &amp; Firefox Edition</div>
 
               <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.55; margin-bottom:1rem;">
                 Pre-configured with your Cloudflare Client Portal URL, isolated per-SIM OTP polling, license enforcement gate, and shared WhatsApp queue for the dedicated extension sender.
@@ -3250,17 +3260,17 @@
     const sidebarCollapseBtn = document.getElementById("sidebar-collapse-btn");
 
     const TAB_HEADERS = {
-      "b2c-hub": ["B2C Solo Control Hub", "Single-seat solo consultant workspace and instant portal links", "Plans & Resources", "B2C Workspace"],
-      "b2b-hub": ["B2B Agency Operations Hub", "Multi-device team workspace, CRM pipeline and Turbo engine", "Plans & Resources", "B2B Workspace"],
-      "overview": ["Admin Dashboard Overview", "Real-time IVAC operations, client portal and license seat telemetry", "Workspace", "Overview"],
-      "live-otp": ["Live OTP Stream", "Incoming IVAC OTPs from applicant portals and Android forwarders", "Applicant Operations", "Live OTP"],
-      "portal-gen": ["Client Portal & QR", "Generate locked mobile-only links & walk-in QR code for applicants", "Applicant Operations", "Portal & QR"],
-      "applicants": ["Applicant Vault & CRM", "Manage saved client profiles, 1-click links and booking queue", "Applicant Operations", "Applicant CRM"],
-      "slot-radar": ["IVAC Slot & Speed Radar", "Live health and latency monitor across all Bangladesh IVAC centers", "Applicant Operations", "Slot Radar"],
-      "licenses": ["License & Subscription Management", "Issue and manage customer licenses and browser seats", "Devices & Administration", "Licenses"],
-      "operators": ["Agency Staff Seats", "Operator delegation and center assignment", "Devices & Administration", "Agency Staff"],
+      "b2c-hub": ["B2C Solo Control Hub", "Single-seat solo consultant workspace and instant portal links", "Workspaces", "B2C Workspace"],
+      "b2b-hub": ["B2B Agency Operations Hub", "Multi-device team workspace, CRM pipeline and Turbo engine", "Workspaces", "B2B Workspace"],
+      "overview": ["Overview", "Live operations, client activity and system status", "Home", "Overview"],
+      "live-otp": ["Live OTP Stream", "Incoming IVAC OTPs from applicant portals and Android forwarders", "Operations", "Live OTP"],
+      "portal-gen": ["Client Portal & QR", "Generate locked mobile-only links & walk-in QR code for applicants", "Operations", "Portal & QR"],
+      "applicants": ["Applicant Vault & CRM", "Manage saved client profiles, 1-click links and booking queue", "Operations", "Applicant CRM"],
+      "slot-radar": ["IVAC Slot & Speed Radar", "Live health and latency monitor across all Bangladesh IVAC centers", "Operations", "Slot Radar"],
+      "licenses": ["License & Subscription Management", "Issue and manage customer licenses and browser seats", "Administration", "Licenses"],
+      "operators": ["Agency Staff Seats", "Operator delegation and center assignment", "Administration", "Agency Staff"],
       "pricing": ["SaaS Plans & Upgrade", "B2C Solo and B2B Agency multi-profile subscriptions", "Plans & Resources", "Plans"],
-      "security-audit": ["Anti-Bank Shield Audit", "Zero-leakage protection metrics and dropped financial SMS log", "Devices & Administration", "Shield Audit"],
+      "security-audit": ["Anti-Bank Shield Audit", "OTP safety checks and blocked financial-message activity", "Administration", "Shield Audit"],
       "downloads": ["Extension & App Hub", "Download pre-configured browser extension and APK", "Plans & Resources", "Downloads"],
       "product-guide": ["Admin & Product Guide", "Complete technical feature and operations guide", "Plans & Resources", "Product Guide"]
     };
@@ -3268,6 +3278,7 @@
     function closeMobileDrawer() {
       sidebar.classList.remove("open");
       sidebarBackdrop.classList.remove("visible");
+      mobileToggle.setAttribute("aria-expanded", "false");
     }
 
     function navigateToTab(tabKey) {
@@ -3294,6 +3305,7 @@
       const opening = !sidebar.classList.contains("open");
       sidebar.classList.toggle("open", opening);
       sidebarBackdrop.classList.toggle("visible", opening);
+      mobileToggle.setAttribute("aria-expanded", String(opening));
     });
     sidebarBackdrop.addEventListener("click", closeMobileDrawer);
 
@@ -3439,9 +3451,9 @@
       portalEnableSwitch.setAttribute("aria-checked", portalEnabled ? "true" : "false");
       portalStateBadge.textContent = portalEnabled ? "Enabled" : "Paused";
       portalStateBadge.className = "badge-status " + (portalEnabled ? "success" : "warning");
-      const ovBadge = document.getElementById("ov-portal-badge");
+      const ovBadge = document.getElementById("ov-dispatch-badge");
       if (ovBadge) {
-        ovBadge.textContent = portalEnabled ? "Online (Edge)" : "Paused";
+        ovBadge.textContent = portalEnabled ? "Enabled" : "Paused";
         ovBadge.className = "badge-status " + (portalEnabled ? "success" : "warning");
       }
     }
@@ -5164,6 +5176,8 @@
           if (!restRes.ok) {
             const ovSub = document.getElementById("ov-supabase-badge");
             if (ovSub) { ovSub.textContent = "Degraded"; ovSub.className = "badge-status warning"; }
+            const ovLatest = document.getElementById("ov-latest-otp-summary");
+            if (ovLatest) ovLatest.textContent = "Queue connection degraded";
             return;
           }
           rows = await restRes.json();
@@ -5199,8 +5213,10 @@
 
         renderOtpTable(lastOtpRows);
       } catch (e) {
+        const ovSub = document.getElementById("ov-supabase-badge");
+        if (ovSub) { ovSub.textContent = "Offline"; ovSub.className = "badge-status danger"; }
         const ovLatest = document.getElementById("ov-latest-otp-summary");
-        if (ovLatest) ovLatest.textContent = "Offline / Retry pending";
+        if (ovLatest) ovLatest.textContent = "Offline · retrying";
       }
     }
 
