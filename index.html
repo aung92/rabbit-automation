@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rabbit Admin Dashboard — License &amp; Operations Console</title>
+  <meta name="theme-color" content="#071329" />
+  <link rel="icon" type="image/png" href="../extension/icon/rabbit.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -12,23 +14,23 @@
        1. DESIGN SYSTEM TOKENS
        ========================================================================== */
     :root {
-      --bg-canvas: #090a0f;
-      --bg-sidebar: #0d0f17;
-      --bg-surface: #121520;
-      --bg-surface-elevated: #171b29;
-      --bg-surface-inset: #0b0d14;
-      --bg-glass: rgba(18, 21, 32, 0.78);
+      --bg-canvas: #071329;
+      --bg-sidebar: #08172e;
+      --bg-surface: #0c1e3e;
+      --bg-surface-elevated: #112747;
+      --bg-surface-inset: #040b1a;
+      --bg-glass: rgba(12, 30, 62, 0.78);
 
       --border-subtle: rgba(255, 255, 255, 0.07);
       --border-default: rgba(255, 255, 255, 0.11);
       --border-strong: rgba(255, 255, 255, 0.18);
-      --border-focus: #6366f1;
+      --border-focus: #1682e0;
 
-      --primary: #6366f1;
-      --primary-soft: rgba(99, 102, 241, 0.14);
-      --primary-hover: #5558e6;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
+      --primary: #1682e0;
+      --primary-soft: rgba(22, 130, 224, 0.14);
+      --primary-hover: #0f70ce;
+      --accent: #55bceb;
+      --accent-soft: rgba(85, 188, 235, 0.12);
       --emerald: #10b981;
       --emerald-soft: rgba(16, 185, 129, 0.12);
       --amber: #f59e0b;
@@ -97,7 +99,7 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 65% 40% at 15% -5%, rgba(99, 102, 241, 0.13), transparent 70%),
+        radial-gradient(ellipse 65% 40% at 15% -5%, rgba(22, 130, 224, 0.13), transparent 70%),
         radial-gradient(ellipse 50% 35% at 85% 0%, rgba(56, 189, 248, 0.08), transparent 70%);
       animation: ambientDrift 28s ease-in-out infinite alternate;
     }
@@ -185,15 +187,16 @@
       width: 32px;
       height: 32px;
       border-radius: 9px;
-      background: linear-gradient(135deg, #6366f1 0%, #38bdf8 100%);
+      background: #0c1e3e;
+      border: 1px solid rgba(85, 188, 235, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
       flex-shrink: 0;
-      box-shadow: 0 2px 10px rgba(99, 102, 241, 0.35);
+      box-shadow: 0 2px 10px rgba(22, 130, 224, 0.2);
     }
-    .brand-icon svg { width: 17px; height: 17px; }
+    .brand-icon img { width: 26px; height: 26px; object-fit: contain; }
 
     .brand-info {
       display: flex;
@@ -307,8 +310,8 @@
     .nav-btn:hover svg { opacity: 1; }
 
     .nav-btn.active {
-      background: rgba(99, 102, 241, 0.12);
-      border-color: rgba(99, 102, 241, 0.24);
+      background: rgba(22, 130, 224, 0.12);
+      border-color: rgba(22, 130, 224, 0.24);
       color: #ffffff;
       font-weight: 600;
     }
@@ -324,7 +327,7 @@
     }
     .nav-btn.active svg {
       opacity: 1;
-      color: #818cf8;
+      color: #64bdf0;
     }
 
     .nav-label {
@@ -382,14 +385,14 @@
       width: 30px;
       height: 30px;
       border-radius: 8px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(56, 189, 248, 0.25));
+      background: linear-gradient(135deg, rgba(22, 130, 224, 0.35), rgba(85, 188, 235, 0.25));
       border: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 0.72rem;
       font-weight: 700;
-      color: #e0e7ff;
+      color: #d7efff;
       flex-shrink: 0;
     }
     .license-pill-body {
@@ -546,7 +549,7 @@
     .global-search-input:focus {
       border-color: var(--border-focus);
       background: var(--bg-surface-elevated);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+      box-shadow: 0 0 0 3px rgba(22, 130, 224, 0.14);
     }
     .kbd-shortcut {
       position: absolute;
@@ -794,7 +797,7 @@
       width: 24px;
       height: 24px;
       border-radius: 6px;
-      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      background: linear-gradient(135deg, #1682e0, #55bceb);
       color: #fff;
       font-size: 0.68rem;
       font-weight: 700;
@@ -880,7 +883,7 @@
       gap: 0.55rem;
       margin-bottom: 0.2rem;
     }
-    .card-title svg { color: #818cf8; width: 18px; height: 18px; flex-shrink: 0; }
+    .card-title svg { color: #64bdf0; width: 18px; height: 18px; flex-shrink: 0; }
     .card-subtitle {
       font-size: 0.8rem;
       color: var(--text-secondary);
@@ -996,7 +999,7 @@
     .input-ctrl:hover:not(:disabled) { border-color: var(--border-strong); }
     .input-ctrl:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+      box-shadow: 0 0 0 3px rgba(22, 130, 224, 0.16);
       background: #0e111a;
     }
     .input-ctrl[readonly] {
@@ -1040,7 +1043,7 @@
     }
     .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
-      box-shadow: 0 6px 18px -4px rgba(99, 102, 241, 0.45);
+      box-shadow: 0 6px 18px -4px rgba(22, 130, 224, 0.45);
     }
 
     .btn-emerald {
@@ -1190,7 +1193,7 @@
     }
 
     @keyframes rowSlideIn {
-      from { opacity: 0; transform: translateY(-4px); background: rgba(99, 102, 241, 0.12); }
+      from { opacity: 0; transform: translateY(-4px); background: rgba(22, 130, 224, 0.12); }
       to { opacity: 1; transform: translateY(0); background: transparent; }
     }
     .row-enter {
@@ -1325,9 +1328,9 @@
       border-color: var(--border-default);
     }
     .pricing-card.popular {
-      border-color: rgba(99, 102, 241, 0.55);
-      background: linear-gradient(180deg, rgba(99, 102, 241, 0.08) 0%, var(--bg-surface) 38%);
-      box-shadow: 0 18px 40px -14px rgba(99, 102, 241, 0.25);
+      border-color: rgba(22, 130, 224, 0.55);
+      background: linear-gradient(180deg, rgba(22, 130, 224, 0.08) 0%, var(--bg-surface) 38%);
+      box-shadow: 0 18px 40px -14px rgba(22, 130, 224, 0.25);
     }
     .popular-tag {
       position: absolute;
@@ -1425,14 +1428,14 @@
       padding: 0.14rem 0.45rem;
       border-radius: 5px;
       background: var(--primary-soft);
-      border: 1px solid rgba(99, 102, 241, 0.25);
+      border: 1px solid rgba(22, 130, 224, 0.25);
       color: #a5b4fc;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
       cursor: pointer;
       transition: background var(--t-fast);
     }
-    .token-chip:hover { background: rgba(99, 102, 241, 0.24); }
+    .token-chip:hover { background: rgba(22, 130, 224, 0.24); }
 
     /* ==========================================================================
        8. TOAST NOTIFICATIONS & MODALS
@@ -1632,6 +1635,7 @@
   <div class="bg-aura"></div>
   <main id="admin-auth-gate" style="position:relative; z-index:10; min-height:100vh; display:grid; place-items:center; padding:1.25rem;">
     <section class="glass-card" style="width:min(100%, 440px);">
+      <img src="../extension/icon/rabbit.png" alt="Rabbit" style="display:block;width:76px;height:76px;object-fit:contain;margin:0 auto 1rem;" />
       <div class="card-title">Rabbit Admin Dashboard</div>
       <p class="card-subtitle">Choose an authorized admin sign-in method.</p>
       <div role="group" aria-label="Admin sign-in method" style="display:flex; gap:0.6rem; margin-bottom:1rem;">
@@ -1677,7 +1681,7 @@
       <div class="sidebar-head">
         <div class="brand">
           <div class="brand-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <img src="../extension/icon/rabbit.png" alt="" />
           </div>
           <div class="brand-info">
             <h1>Rabbit Admin Dashboard</h1>
@@ -2393,7 +2397,7 @@
                 </div>
               </div>
 
-              <div style="margin-top:1rem; padding:0.75rem 0.9rem; background:var(--primary-soft); border:1px solid rgba(99, 102, 241, 0.24); border-radius:var(--radius-md); font-size:0.78rem; color:#c7d2fe;">
+              <div style="margin-top:1rem; padding:0.75rem 0.9rem; background:var(--primary-soft); border:1px solid rgba(22, 130, 224, 0.24); border-radius:var(--radius-md); font-size:0.78rem; color:#d7efff;">
                 Use the queue action on any applicant row to add their SIM-locked portal link to the shared WhatsApp queue.
               </div>
             </div>
@@ -3054,7 +3058,7 @@
             </ul>
           </div>
 
-          <div class="guide-card" style="border-color:rgba(99, 102, 241, 0.35);">
+          <div class="guide-card" style="border-color:rgba(22, 130, 224, 0.35);">
             <h4>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               ৩. আপনার IVAC অটোমেশন প্রোডাক্ট অনুযায়ী কোন কোন ফিচারগুলো একান্ত প্রয়োজন? (IVAC Essentials)
