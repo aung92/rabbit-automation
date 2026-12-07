@@ -3095,8 +3095,8 @@
   </div>
 
   <script>
-    const SUPABASE_URL = "https://nxwieunleenwjducwryp.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_ciJQyjuWPxIuDYcm_guZ9Q_bJ5yd80P";
+    const SUPABASE_URL = "https://wvcnpkjacvhjrxzfefzu.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_XxBQ1ymdtoTdjf49PTSzJA_ooR-7cAx";
     const CLIENT_PORTAL_BASE = "https://rabbit-otp.aungching-jack420.workers.dev/";
     const PORTAL_SYNC_KEY = "my-secret-pairing-key-2026";
 
@@ -5220,7 +5220,7 @@
         } else {
           // 2) Fallback: Direct REST with pairing hash header
           const restRes = await fetch(
-            SUPABASE_URL + "/rest/v1/portal_otps?pairing_key_hash=eq." + encodeURIComponent(hash) + "&select=*&order=created_at.desc&limit=15",
+            SUPABASE_URL + "/rest/v1/portal_otps?pairing_key_hash=eq." + encodeURIComponent(hash) + "&select=*&order=received_at.desc&limit=15",
             {
               headers: {
                 "apikey": SUPABASE_ANON_KEY,
